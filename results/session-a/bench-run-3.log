@@ -1,0 +1,25 @@
+iterations 2000, block 50; loadavg at start: 20.95 23.10 24.39 32/1620 611495
+loadavg at end: 24.11 23.68 24.54 14/1582 616394
+{"scheme":"Classical Sphinx (X25519, blinded alpha)","hops":3,"ct_bytes":0,"pk_bytes":32,"header_bytes":227,"iterations":2000,"build_us_p10_p50_p90":[155.3,187.9,243.4],"hop_us_p10_p50_p90":[69.9,85.7,112.0],"decap_us_p10_p50_p90":[33.8,41.7,54.8]}
+{"scheme":"X25519","hops":3,"ct_bytes":32,"pk_bytes":32,"header_bytes":291,"iterations":2000,"build_us_p10_p50_p90":[150.8,182.2,233.3],"hop_us_p10_p50_p90":[37.1,44.4,57.1],"decap_us_p10_p50_p90":[34.9,42.6,55.2]}
+{"scheme":"ML-KEM-768","hops":3,"ct_bytes":1088,"pk_bytes":1184,"header_bytes":3459,"iterations":2000,"build_us_p10_p50_p90":[175.3,193.8,222.3],"hop_us_p10_p50_p90":[78.0,86.1,98.1],"decap_us_p10_p50_p90":[72.8,81.3,93.8]}
+{"scheme":"X-Wing (seed key, crate as shipped)","hops":3,"ct_bytes":1120,"pk_bytes":1216,"header_bytes":3555,"iterations":2000,"build_us_p10_p50_p90":[323.1,381.7,445.8],"hop_us_p10_p50_p90":[177.0,204.8,236.7],"decap_us_p10_p50_p90":[169.8,198.0,230.0]}
+{"scheme":"X-Wing (expanded key cached)","hops":3,"ct_bytes":1120,"pk_bytes":1216,"header_bytes":3555,"iterations":2000,"build_us_p10_p50_p90":[329.0,384.7,448.3],"hop_us_p10_p50_p90":[115.8,134.9,156.5],"decap_us_p10_p50_p90":[109.9,126.7,148.4]}
+{"scheme":"Classical Sphinx (X25519, blinded alpha)","hops":5,"ct_bytes":0,"pk_bytes":32,"header_bytes":357,"iterations":2000,"build_us_p10_p50_p90":[236.1,310.8,400.0],"hop_us_p10_p50_p90":[66.9,88.4,113.0],"decap_us_p10_p50_p90":[32.3,42.7,54.9]}
+{"scheme":"X25519","hops":5,"ct_bytes":32,"pk_bytes":32,"header_bytes":485,"iterations":2000,"build_us_p10_p50_p90":[208.8,295.9,387.8],"hop_us_p10_p50_p90":[29.6,44.0,57.4],"decap_us_p10_p50_p90":[28.1,42.1,55.3]}
+{"scheme":"ML-KEM-768","hops":5,"ct_bytes":1088,"pk_bytes":1184,"header_bytes":5765,"iterations":2000,"build_us_p10_p50_p90":[278.6,340.7,381.8],"hop_us_p10_p50_p90":[70.0,88.7,102.0],"decap_us_p10_p50_p90":[62.0,81.1,91.2]}
+{"scheme":"X-Wing (seed key, crate as shipped)","hops":5,"ct_bytes":1120,"pk_bytes":1216,"header_bytes":5925,"iterations":2000,"build_us_p10_p50_p90":[531.9,666.3,770.5],"hop_us_p10_p50_p90":[175.0,214.2,243.4],"decap_us_p10_p50_p90":[161.9,204.0,232.9]}
+{"scheme":"X-Wing (expanded key cached)","hops":5,"ct_bytes":1120,"pk_bytes":1216,"header_bytes":5925,"iterations":2000,"build_us_p10_p50_p90":[546.9,660.2,769.2],"hop_us_p10_p50_p90":[113.8,137.2,161.6],"decap_us_p10_p50_p90":[105.5,127.5,148.1]}
+
+| scheme | hops | ct B | header B | build us p50 | hop us p10 / p50 / p90 | hop p50 vs classical | decap or DH us p50 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Classical Sphinx (X25519, blinded alpha) | 3 | 0 | 227 | 187.9 | 69.9 / 85.7 / 112.0 | 1.00x | 41.7 |
+| X25519 | 3 | 32 | 291 | 182.2 | 37.1 / 44.4 / 57.1 | 0.52x | 42.6 |
+| ML-KEM-768 | 3 | 1088 | 3459 | 193.8 | 78.0 / 86.1 / 98.1 | 1.01x | 81.3 |
+| X-Wing (seed key, crate as shipped) | 3 | 1120 | 3555 | 381.7 | 177.0 / 204.8 / 236.7 | 2.39x | 198.0 |
+| X-Wing (expanded key cached) | 3 | 1120 | 3555 | 384.7 | 115.8 / 134.9 / 156.5 | 1.57x | 126.7 |
+| Classical Sphinx (X25519, blinded alpha) | 5 | 0 | 357 | 310.8 | 66.9 / 88.4 / 113.0 | 1.00x | 42.7 |
+| X25519 | 5 | 32 | 485 | 295.9 | 29.6 / 44.0 / 57.4 | 0.50x | 42.1 |
+| ML-KEM-768 | 5 | 1088 | 5765 | 340.7 | 70.0 / 88.7 / 102.0 | 1.00x | 81.1 |
+| X-Wing (seed key, crate as shipped) | 5 | 1120 | 5925 | 666.3 | 175.0 / 214.2 / 243.4 | 2.42x | 204.0 |
+| X-Wing (expanded key cached) | 5 | 1120 | 5925 | 660.2 | 113.8 / 137.2 / 161.6 | 1.55x | 127.5 |

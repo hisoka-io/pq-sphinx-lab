@@ -1,0 +1,28 @@
+pq-sphinx-lab
+Copyright (c) 2026 Hisoka contributors. Licensed MIT OR Apache-2.0 (see LICENSE).
+
+This repository builds on the following work.
+
+1. X-Wing test vectors. tests/vectors/x-wing-0.1.1-test-vectors.json is a byte-identical copy of
+   tests/test-vectors.json from the crate x-wing 0.1.1 (RustCrypto KEMs, https://github.com/RustCrypto/KEMs,
+   licensed Apache-2.0 OR MIT), sha256 a8726596f4c7629590f727b1bbeb483f6932292fbf5fd85c9cbb803190014f00.
+   The crate cites them from https://github.com/dconnolly/draft-connolly-cfrg-xwing-kem (spec/test-vectors.json).
+   Copyright (c) 2024-2026 RustCrypto Developers. Used under the Apache-2.0 option; LICENSE-APACHE in this
+   repository carries that licence text.
+
+2. X-Wing key expansion and combiner. src/kem.rs (XWingExpanded, XWingCachedKem) implements
+   expandDecapsulationKey and Combiner as written in draft-connolly-cfrg-xwing-kem (revisions 06 and 11 give the
+   same pseudocode) and uses the same label bytes as the x-wing 0.1.1 crate. No source file of the crate is copied.
+
+3. Header layout. The classical header in src/classical.rs follows the shape of the Sphinx in hisoka-io/nox
+   (https://github.com/hisoka-io/nox, crates/nox-crypto/src/sphinx/mod.rs at commit
+   77e9fe27e4b84f6a9096261d113b3f343190b899, Apache-2.0): ChaCha20 routing stream with a zero nonce, HMAC-SHA256
+   header MAC, SHA-256 labelled key derivation, a replay tag derived from the shared secret. It was written
+   fresh with fixed 32-byte addresses; no source file is copied.
+
+4. KEM Sphinx construction. src/sphinx.rs follows the KEM variant in David Stainton, "Post Quantum Sphinx",
+   IACR ePrint 2023/1960 (https://eprint.iacr.org/2023/1960), and the frame idea of Olaoluwa Osuntokun's
+   pq-sphinx (https://github.com/Roasbeef/pq-sphinx, MIT, read at commit
+   c11fb2d93077e85dcc1efe09542670dd3b72a016). No source file is copied from pq-sphinx.
+
+Dependencies are used as published crates; their licences are listed in SOURCES.md.
